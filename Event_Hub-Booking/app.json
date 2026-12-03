@@ -1,0 +1,71 @@
+{
+  "expo": {
+    "name": "EventHub",
+    "slug": "eventhub",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.eventhub.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.eventhub.app"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-image",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "EventHub cần micro để ghi âm tin nhắn thoại và thực hiện cuộc gọi."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "EventHub cần camera để gọi video.",
+          "microphonePermission": "EventHub cần micro cho cuộc gọi.",
+          "recordAudioAndroid": true,
+          "barcodeScannerEnabled": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "EventHub cần quyền truy cập ảnh để bạn gửi ảnh trong tin nhắn.",
+          "cameraPermission": "EventHub cần camera để chụp ảnh gửi trong tin nhắn."
+        }
+      ],
+      "expo-sharing",
+      "./plugins/withHighRefreshRate",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "EventHub cần vị trí của bạn để hiển thị các sự kiện gần bạn trên bản đồ."
+        }
+      ]
+    ],
+    "scheme": "eventhub",
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

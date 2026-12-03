@@ -1,0 +1,8 @@
+node_modules/
+dist/
+# Tệp người dùng tải lên (chỉ thư mục ở gốc server/, không phải src/uploads/)
+/uploads/
+/uploads-test/
+src/generated/
+.env
+*.tsbuildinfo

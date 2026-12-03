@@ -1,0 +1,306 @@
+// Lược đồ dữ liệu EventHub.
+// Nội dung song ngữ (tiêu đề, mô tả, địa điểm…) lưu dạng Json: { "vi": "...", "en": "..." }
+// hoặc chuỗi thường khi do người dùng tự nhập — khớp kiểu LText ở app.
+// Ảnh (avatar, thumb, cover) lưu khóa ảnh có sẵn trong app (vd. "evGuitar") hoặc URL tệp tải lên.
+
+generator client {
+  provider               = "prisma-client"
+  output                 = "../src/generated/prisma"
+  runtime                = "nodejs"
+  moduleFormat           = "esm"
+  generatedFileExtension = "ts"
+  importFileExtension    = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Category {
+  sports
+  music
+  food
+  art
+}
+
+enum OtpPurpose {
+  signup
+  reset
+}
+
+enum TicketStatus {
+  pending
+  paid
+  cancelled
+}
+
+enum PaymentStatus {
+  pending
+  succeeded
+  refunded
+  failed
+}
+
+enum NotificationKind {
+  invite
+  follow
+  like
+  join
+}
+
+enum InviteStatus {
+  pending
+  accepted
+  rejected
+}
+
+enum MessageKind {
+  text
+  image
+  file
+  voice
+  call
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  passwordHash  String?
+  name          String
+  avatar        String    @default("avatarDavid")
+  about         Json      @default("\"\"")
+  interests     String[]  @default([])
+  verified      Boolean   @default(false)
+  /// google | facebook khi đăng nhập mạng xã hội
+  provider      String?
+  /// Tài khoản mẫu tự trả lời tin nhắn (DEMO_AUTOREPLY)
+  isBot         Boolean   @default(false)
+  /// Số liệu khởi tạo từ dữ liệu mẫu, cộng thêm vào số follow thật
+  followersBase Int       @default(0)
+  followingBase Int       @default(0)
+  lastSeenAt    DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  refreshTokens  RefreshToken[]
+  events         Event[]              @relation("OrganizedEvents")
+  tickets        Ticket[]
+  bookmarks      Bookmark[]
+  followers      Follow[]             @relation("Followee")
+  following      Follow[]             @relation("Follower")
+  reviews        Review[]
+  notifications  Notification[]       @relation("Recipient")
+  actedNotifs    Notification[]       @relation("Actor")
+  memberships    ConversationMember[]
+  messages       Message[]
+  hiddenMessages MessageHidden[]
+}
+
+model OtpCode {
+  id        String     @id @default(cuid())
+  email     String
+  purpose   OtpPurpose
+  codeHash  String
+  attempts  Int        @default(0)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime   @default(now())
+
+  @@index([email, purpose])
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Event {
+  id            String   @id @default(cuid())
+  title         Json
+  description   Json
+  category      Category
+  startsAt      DateTime
+  endsAt        DateTime
+  venue         Json
+  address       Json
+  /// id thành phố (hanoi, hcm, danang…)
+  city          String?
+  /// Giá vé (VNĐ)
+  price         Int
+  thumb         String
+  cover         String   @default("concert")
+  organizerId   String
+  /// Số người tham gia (cộng/trừ khi đặt/hủy vé)
+  going         Int      @default(0)
+  /// Giới hạn số vé; null = không giới hạn
+  capacity      Int?
+  /// Vị trí ghim trên ảnh bản đồ của app (toạ độ ảnh 1023x889)
+  mapX          Int      @default(800)
+  mapY          Int      @default(450)
+  lat           Float?
+  lng           Float?
+  createdByUser Boolean  @default(false)
+  /// Văn bản tìm kiếm: mọi bản dịch, bỏ dấu, chữ thường
+  searchText    String   @default("")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  organizer     User           @relation("OrganizedEvents", fields: [organizerId], references: [id], onDelete: Cascade)
+  tickets       Ticket[]
+  bookmarks     Bookmark[]
+  reviews       Review[]
+  notifications Notification[]
+
+  @@index([startsAt])
+  @@index([organizerId])
+  @@index([category])
+}
+
+model Bookmark {
+  userId    String
+  eventId   String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@id([userId, eventId])
+}
+
+model Follow {
+  followerId String
+  followeeId String
+  createdAt  DateTime @default(now())
+  follower   User     @relation("Follower", fields: [followerId], references: [id], onDelete: Cascade)
+  followee   User     @relation("Followee", fields: [followeeId], references: [id], onDelete: Cascade)
+
+  @@id([followerId, followeeId])
+  @@index([followeeId])
+}
+
+model Ticket {
+  id          String       @id @default(cuid())
+  /// Mã vé hiển thị cho người dùng (T + số)
+  code        String       @unique
+  eventId     String
+  userId      String
+  quantity    Int
+  unitPrice   Int
+  total       Int
+  status      TicketStatus @default(pending)
+  createdAt   DateTime     @default(now())
+  cancelledAt DateTime?
+  event       Event        @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  payment     Payment?
+
+  @@index([userId])
+  @@index([eventId])
+}
+
+model Payment {
+  id            String        @id @default(cuid())
+  ticketId      String        @unique
+  /// mock | momo | vnpay | zalopay
+  provider      String
+  amount        Int
+  status        PaymentStatus @default(pending)
+  providerTxnId String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  ticket        Ticket        @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  eventId   String
+  userId    String
+  rating    Int
+  content   Json
+  createdAt DateTime @default(now())
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, userId])
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  actorId   String
+  kind      NotificationKind
+  eventId   String?
+  status    InviteStatus?
+  /// Người dùng xóa khỏi danh sách (có thể khôi phục)
+  hidden    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+  user      User             @relation("Recipient", fields: [userId], references: [id], onDelete: Cascade)
+  actor     User             @relation("Actor", fields: [actorId], references: [id], onDelete: Cascade)
+  event     Event?           @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model Conversation {
+  id            String               @id @default(cuid())
+  createdAt     DateTime             @default(now())
+  lastMessageAt DateTime             @default(now())
+  members       ConversationMember[]
+  messages      Message[]
+}
+
+model ConversationMember {
+  conversationId String
+  userId         String
+  lastReadAt     DateTime     @default(now())
+  joinedAt       DateTime     @default(now())
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([conversationId, userId])
+  @@index([userId])
+}
+
+model Message {
+  id             String          @id @default(cuid())
+  conversationId String
+  senderId       String
+  kind           MessageKind
+  text           Json?
+  mediaUrl       String?
+  fileName       String?
+  fileSize       Int?
+  mimeType       String?
+  width          Int?
+  height         Int?
+  /// Thời lượng (giây): tin nhắn thoại hoặc cuộc gọi
+  duration       Int?
+  callType       String?
+  missed         Boolean?
+  replyToId      String?
+  replyFromId    String?
+  replyPreview   String?
+  createdAt      DateTime        @default(now())
+  deletedAt      DateTime?
+  conversation   Conversation    @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender         User            @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  hiddenFor      MessageHidden[]
+
+  @@index([conversationId, createdAt])
+}
+
+/// Tin nhắn người nhận đã "xóa ở phía mình"
+model MessageHidden {
+  messageId String
+  userId    String
+  message   Message @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([messageId, userId])
+}

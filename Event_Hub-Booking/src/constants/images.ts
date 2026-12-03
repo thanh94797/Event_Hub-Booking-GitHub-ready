@@ -1,0 +1,45 @@
+/* Ảnh gốc tách từ file Figma (đã tối ưu kích thước). */
+export const images = {
+  onb1: require('../../assets/images/onb1.png'),
+  onb2: require('../../assets/images/onb2.png'),
+  onb3: require('../../assets/images/onb3.png'),
+  drawerHome: require('../../assets/images/drawer_home.png'),
+  gift: require('../../assets/images/gift.png'),
+  concert: require('../../assets/images/concert.jpg'),
+  map: require('../../assets/images/map.jpg'),
+
+  evJomalone: require('../../assets/images/ev_jomalone.png'),
+  evLeadership: require('../../assets/images/ev_leadership.png'),
+  evKids: require('../../assets/images/ev_kids.png'),
+  evSneakers: require('../../assets/images/ev_sneakers.png'),
+  evCollage: require('../../assets/images/ev_collage.png'),
+  evJazzband: require('../../assets/images/ev_jazzband.png'),
+  evGuitar: require('../../assets/images/ev_guitar.png'),
+
+  avatarAshfak: require('../../assets/images/avatar_ashfak.jpg'),
+  avatarDavid: require('../../assets/images/avatar_david.jpg'),
+  avatarOrganizer: require('../../assets/images/avatar_organizer.jpg'),
+  avatarReviewer: require('../../assets/images/avatar_reviewer.jpg'),
+  going1: require('../../assets/images/avatar_3.jpg'),
+  going2: require('../../assets/images/avatar_2.jpg'),
+  going3: require('../../assets/images/avatar_1.jpg'),
+
+  u1: require('../../assets/images/u_1.jpg'),
+  u2: require('../../assets/images/u_2.jpg'),
+  u3: require('../../assets/images/u_3.jpg'),
+  u4: require('../../assets/images/u_4.jpg'),
+  u5: require('../../assets/images/u_5.jpg'),
+  u6: require('../../assets/images/u_6.jpg'),
+  u7: require('../../assets/images/u_7.jpg'),
+  u8: require('../../assets/images/u_8.jpg'),
+  u9: require('../../assets/images/u_9.jpg'),
+  u10: require('../../assets/images/u_10.jpg'),
+  u11: require('../../assets/images/u_11.jpg'),
+  u12: require('../../assets/images/u_12.jpg'),
+  u13: require('../../assets/images/u_13.jpg'),
+  u14: require('../../assets/images/u_14.jpg'),
+  u15: require('../../assets/images/u_15.jpg'),
+  u16: require('../../assets/images/u_16.jpg'),
+} as const;
+
+export type ImageKey = keyof typeof images;

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="42.0" height="47.2" viewBox="225.0 193.0 42.0 47.2" fill="none">
+<g>
+<g filter="url(#filter11_d_704_6470)">
+<path d="M235 193C229.477 193 225 197.477 225 203V225C225 230.523 229.477 235 235 235H239.996L244.233 239.234C245.209 240.21 246.791 240.21 247.767 239.234L252.004 235H257C262.523 235 267 230.523 267 225V203C267 197.477 262.523 193 257 193H235Z" fill-rule="evenodd" clip-rule="evenodd" fill="white" />
+</g>
+<rect x="231" y="199" width="30" height="30" rx="8" fill="#29D697" />
+<g clip-path="url(#clip10_704_6470)">
+<path d="M252.61 219.753L246.728 213.872L239.857 207H239.32L239.21 207.278C238.92 208.014 238.797 208.766 238.852 209.454C238.916 210.237 239.213 210.916 239.713 211.416L245.078 216.781L245.786 216.073L250.745 221.619C251.238 222.112 252.088 222.141 252.61 221.619C253.125 221.104 253.125 220.268 252.61 219.753Z" fill="white" />
+<path d="M242.592 215.539L238.39 219.74C237.876 220.255 237.876 221.091 238.39 221.606C238.879 222.094 239.724 222.137 240.255 221.606L244.457 217.404L242.592 215.539Z" fill="white" />
+<path d="M252.363 209.497L249.98 211.88L249.358 211.259L251.741 208.875L251.12 208.253L248.736 210.637L248.115 210.015L250.498 207.632L249.876 207.01L246.768 210.119C246.387 210.499 246.16 211.004 246.128 211.541C246.12 211.677 246.089 211.81 246.038 211.938L248.057 213.957C248.185 213.906 248.318 213.875 248.454 213.867C248.991 213.835 249.496 213.608 249.876 213.227L252.985 210.119L252.363 209.497Z" fill="white" />
+</g>
+</g>
+<defs>
+<filter id="filter11_d_704_6470" x="215" y="188" width="82" height="86.9658" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset dx="10" dy="15" />
+<feGaussianBlur stdDeviation="10" />
+<feColorMatrix type="matrix" values="0 0 0 0 0.827451 0 0 0 0 0.819608 0 0 0 0 0.847059 0 0 0 0.45 0" />
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_704_6470" />
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_704_6470" result="shape" />
+</filter>
+<clipPath id="clip10_704_6470">
+<rect width="15" height="15" fill="white" transform="translate(238 207)" />
+</clipPath>
+</defs>
+</svg>
