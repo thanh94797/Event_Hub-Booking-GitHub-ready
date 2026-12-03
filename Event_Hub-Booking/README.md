@@ -48,7 +48,7 @@ Tùy chọn: Android Studio (máy ảo Android, build APK), Xcode (máy ảo iOS
 ### 2. Lần đầu: cài đặt và nạp dữ liệu
 
 ```bash
-git clone https://github.com/QuocAnh-205/Event_Hub-Booking.git
+git clone https://github.com/thanh94797/Event_Hub-Booking.git
 cd Event_Hub-Booking
 
 # --- Backend ---
